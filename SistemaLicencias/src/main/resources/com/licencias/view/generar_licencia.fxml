@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20.0" prefHeight="500.0" prefWidth="600.0" style="-fx-background-color: #ecf0f1;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LicenciaController">
+
+    <Label text="Vista Previa de Licencia" textFill="#2c3e50">
+        <font><Font name="Segoe UI Light" size="24.0"/></font>
+    </Label>
+
+    <HBox maxWidth="500.0" prefHeight="280.0" style="-fx-background-color: white; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 10, 0, 0, 5); -fx-background-radius: 10;">
+        <children>
+            <VBox alignment="CENTER" prefWidth="180.0" style="-fx-background-color: #e3e3e3; -fx-background-radius: 10 0 0 10;">
+                <ImageView fitHeight="120.0" fitWidth="120.0" pickOnBounds="true" preserveRatio="true">
+                    <image><Image url="@../../../images/user_placeholder.png"/></image>
+                </ImageView>
+                <Label text="FOTO" textFill="#95a5a6"/>
+            </VBox>
+
+            <VBox spacing="10.0" HBox.hgrow="ALWAYS">
+                <padding><Insets top="20.0" left="20.0" right="20.0" bottom="20.0"/></padding>
+
+                <Label text="REPÚBLICA DEL ECUADOR" textFill="#2c3e50" style="-fx-font-weight: bold;"/>
+                <Label text="LICENCIA DE CONDUCIR" textFill="#7f8c8d" style="-fx-font-size: 10px;"/>
+
+                <GridPane vgap="10.0" hgap="10.0">
+                    <Label text="No. LICENCIA:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-size: 10px;"/>
+                    <Label fx:id="lblNumeroLicencia" text="1723456789" GridPane.rowIndex="0" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #c0392b;"/>
+
+                    <Label text="NOMBRE:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-size: 10px;"/>
+                    <Label fx:id="lblNombre" text="JUAN PEREZ" GridPane.rowIndex="1" GridPane.columnIndex="1" style="-fx-font-weight: bold;"/>
+
+                    <Label text="TIPO:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-size: 10px;"/>
+                    <Label fx:id="lblTipo" text="B" GridPane.rowIndex="2" GridPane.columnIndex="1" style="-fx-font-weight: bold; -fx-font-size: 18px;"/>
+
+                    <Label text="VÁLIDA HASTA:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-size: 10px;"/>
+                    <Label fx:id="lblFechaVencimiento" text="2030-01-12" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                </GridPane>
+            </VBox>
+        </children>
+    </HBox>
+
+    <HBox alignment="CENTER" spacing="20.0">
+        <Button text="Cancelar" onAction="#cerrarVentana" prefWidth="100.0"/>
+        <Button text="EMITIR LICENCIA" onAction="#generarLicencia" prefWidth="150.0" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button text="Exportar PDF" onAction="#exportarPDF" disable="true" fx:id="btnExportar"/>
+    </HBox>
+</VBox>

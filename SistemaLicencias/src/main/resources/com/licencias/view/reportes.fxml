@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ReportesController">
+    <padding><Insets bottom="30.0" left="30.0" right="30.0" top="30.0" /></padding>
+
+    <Label text="Reportes y Estadísticas" textFill="#2c3e50">
+        <font><Font name="Segoe UI Light" size="28.0"/></font>
+    </Label>
+
+    <HBox spacing="15.0" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-padding: 15; -fx-background-radius: 5;">
+        <Label text="Filtrar por Fecha:" style="-fx-font-weight: bold;"/>
+        <DatePicker fx:id="dpInicio" promptText="Desde"/>
+        <DatePicker fx:id="dpFin" promptText="Hasta"/>
+
+        <Separator orientation="VERTICAL"/>
+
+        <Label text="Estado:" style="-fx-font-weight: bold;"/>
+        <ComboBox fx:id="cmbEstado" promptText="Todos"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="GENERAR REPORTE" onAction="#generarReporte" style="-fx-background-color: #2980b9; -fx-text-fill: white;"/>
+    </HBox>
+
+    <HBox spacing="20.0" VBox.vgrow="ALWAYS">
+        <VBox style="-fx-background-color: white; -fx-background-radius: 5;" HBox.hgrow="ALWAYS">
+            <children>
+                <Label text="Distribución de Trámites" style="-fx-padding: 10; -fx-font-weight: bold;"/>
+                <PieChart fx:id="pieChartEstados" title="Estado de Solicitudes"/>
+            </children>
+        </VBox>
+
+        <VBox spacing="10.0" prefWidth="300.0">
+            <VBox style="-fx-background-color: #27ae60; -fx-padding: 20; -fx-background-radius: 5;">
+                <Label text="LICENCIAS EMITIDAS" textFill="WHITE"/>
+                <Label fx:id="lblTotalLicencias" text="0" textFill="WHITE">
+                    <font><Font size="36.0"/></font>
+                </Label>
+            </VBox>
+
+            <VBox style="-fx-background-color: white; -fx-padding: 10; -fx-background-radius: 5;" VBox.vgrow="ALWAYS">
+                <Label text="Detalle en Texto" style="-fx-font-weight: bold;"/>
+                <TextArea fx:id="txtLogReporte" editable="false" wrapText="true" VBox.vgrow="ALWAYS"/>
+                <Button text="Exportar a Excel (.csv)" onAction="#exportarCSV" maxWidth="Infinity" style="-fx-background-color: #2c3e50; -fx-text-fill: white; -fx-margin: 10;"/>
+            </VBox>
+        </VBox>
+    </HBox>
+</VBox>

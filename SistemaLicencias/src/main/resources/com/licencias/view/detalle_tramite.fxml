@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<VBox spacing="15.0" prefHeight="600.0" prefWidth="700.0" style="-fx-background-color: #f4f6f7;" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DetalleTramiteController">
+    <padding><Insets bottom="20.0" left="20.0" right="20.0" top="20.0" /></padding>
+    <children>
+
+        <HBox alignment="CENTER_LEFT" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 5; -fx-padding: 10;">
+            <Label text="Buscar Trámite:" textFill="#2c3e50"><font><Font name="Segoe UI Bold" size="14.0"/></font></Label>
+            <TextField fx:id="txtBuscarCedula" promptText="Ingrese Cédula" prefWidth="200.0"/>
+            <Button text="BUSCAR" onAction="#buscarTramite" style="-fx-background-color: #34495e; -fx-text-fill: white;"/>
+        </HBox>
+
+        <TitledPane text="Información del Solicitante" collapsible="false">
+            <content>
+                <GridPane hgap="15.0" vgap="10.0">
+                    <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="lblNombre" text="..." GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Cédula:" GridPane.columnIndex="2" GridPane.rowIndex="0" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="lblCedula" text="..." GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                    <Label text="Tipo Licencia:" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="lblTipo" text="..." GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Estado Actual:" GridPane.columnIndex="2" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+                    <Label fx:id="lblEstado" text="..." textFill="#e67e22" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+                </GridPane>
+            </content>
+        </TitledPane>
+
+        <Accordion VBox.vgrow="ALWAYS">
+            <panes>
+                <TitledPane text="1. Verificación de Requisitos" animated="true">
+                    <content>
+                        <VBox spacing="5.0">
+                            <CheckBox fx:id="viewChkMedico" text="Certificado Médico" disable="true"/>
+                            <CheckBox fx:id="viewChkPago" text="Pago Realizado" disable="true"/>
+                            <CheckBox fx:id="viewChkMultas" text="Sin Multas" disable="true"/>
+                            <Label fx:id="lblObsRequisitos" text="Observaciones: -" style="-fx-font-style: italic;"/>
+                        </VBox>
+                    </content>
+                </TitledPane>
+                <TitledPane text="2. Calificaciones de Exámenes" animated="true">
+                    <content>
+                        <HBox spacing="30.0">
+                            <Label text="Nota Teórica: " style="-fx-font-weight: bold;"/> <Label fx:id="lblNotaTeorica" text="-"/>
+                            <Label text="Nota Práctica: " style="-fx-font-weight: bold;"/> <Label fx:id="lblNotaPractica" text="-"/>
+                        </HBox>
+                    </content>
+                </TitledPane>
+                <TitledPane text="3. Licencia Emitida" animated="true">
+                    <content>
+                        <VBox spacing="5.0">
+                            <Label fx:id="lblNumLicencia" text="No emitida aún"/>
+                            <Label fx:id="lblFechasLicencia" text=""/>
+                        </VBox>
+                    </content>
+                </TitledPane>
+            </panes>
+        </Accordion>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <Button text="Cerrar" onAction="#cerrarVentana"/>
+            <Button fx:id="btnGenerarLicencia" text="Ir a Generación de Licencia" style="-fx-background-color: #2980b9; -fx-text-fill: white;" visible="false"/>
+        </HBox>
+
+    </children>
+</VBox>
